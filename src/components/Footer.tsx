@@ -1,20 +1,25 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, ExternalLink } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
     <footer style={styles.footer}>
       <div style={styles.footerMain}>
         <div style={styles.container}>
-          <div style={styles.grid}>
+          <div className="footer-grid" style={styles.grid}>
             {/* Brand */}
-            <div style={styles.col}>
-              <div style={styles.logoContainer}>
-                <div style={styles.logoTop}>SYNERGY STAFFING</div>
-                <div style={styles.logoBottom}>& SEARCH GROUP</div>
-              </div>
-              <p style={styles.tagline}>Kansas City's Leading Staffing Firm for Accounting and Administrative Placement</p>
+            <div>
+              <Link to="/" style={styles.logoLink}>
+                <img
+                  src="/images/synergy-logo.png"
+                  alt="Synergy Staffing & Search Group"
+                  style={styles.logoImg}
+                />
+              </Link>
+              <p style={styles.tagline}>
+                Kansas City's Leading Staffing Firm for Accounting and Administrative Placement
+              </p>
               <div style={styles.socialLinks}>
                 <a
                   href="https://www.linkedin.com/company/synergy-staffing-and-search-group/"
@@ -22,70 +27,81 @@ const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   style={styles.socialLink}
                   aria-label="LinkedIn"
+                  title="LinkedIn"
                 >
-                  <span style={{ fontWeight: 700, fontSize: 12 }}>in</span>
+                  <span style={styles.liIcon}>in</span>
                 </a>
               </div>
             </div>
 
             {/* Quick Links */}
-            <div style={styles.col}>
+            <div>
               <h4 style={styles.colTitle}>Quick Links</h4>
               <ul style={styles.linkList}>
-                <li><Link to="/" style={styles.footerLink}>Home</Link></li>
-                <li><Link to="/about" style={styles.footerLink}>About Us</Link></li>
-                <li><Link to="/team" style={styles.footerLink}>Our Team</Link></li>
-                <li><Link to="/employer-services" style={styles.footerLink}>Employer Services</Link></li>
-                <li><Link to="/candidate-center" style={styles.footerLink}>Candidate Center</Link></li>
-                <li><Link to="/jobs" style={styles.footerLink}>Job Openings</Link></li>
-                <li><Link to="/contact" style={styles.footerLink}>Contact Us</Link></li>
+                {[
+                  { to: '/', label: 'Home' },
+                  { to: '/about', label: 'About Us' },
+                  { to: '/team', label: 'Our Team' },
+                  { to: '/employer-services', label: 'Employer Services' },
+                  { to: '/candidate-center', label: 'Candidate Center' },
+                  { to: '/jobs', label: 'Job Openings' },
+                  { to: '/contact', label: 'Contact Us' },
+                ].map(item => (
+                  <li key={item.to}>
+                    <Link to={item.to} style={styles.footerLink}>{item.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Areas of Expertise */}
-            <div style={styles.col}>
+            <div>
               <h4 style={styles.colTitle}>Areas of Expertise</h4>
               <ul style={styles.linkList}>
-                <li><Link to="/expertise/accounting-finance" style={styles.footerLink}>Accounting & Finance</Link></li>
-                <li><Link to="/expertise/administrative" style={styles.footerLink}>Administrative</Link></li>
-                <li><Link to="/expertise/human-resources" style={styles.footerLink}>Human Resources</Link></li>
-                <li><Link to="/expertise/legal" style={styles.footerLink}>Legal</Link></li>
-                <li><Link to="/expertise/sales-marketing" style={styles.footerLink}>Sales & Marketing</Link></li>
+                {[
+                  { to: '/expertise/accounting-finance', label: 'Accounting & Finance' },
+                  { to: '/expertise/administrative', label: 'Administrative' },
+                  { to: '/expertise/human-resources', label: 'Human Resources' },
+                  { to: '/expertise/legal', label: 'Legal' },
+                  { to: '/expertise/sales-marketing', label: 'Sales & Marketing' },
+                ].map(item => (
+                  <li key={item.to}>
+                    <Link to={item.to} style={styles.footerLink}>{item.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Contact */}
-            <div style={styles.col}>
+            <div>
               <h4 style={styles.colTitle}>Contact Us</h4>
-              <ul style={styles.contactList}>
-                <li style={styles.contactItem}>
-                  <MapPin size={16} style={styles.contactIcon} />
-                  <div>
+              <div style={styles.contactList}>
+                <div style={styles.contactItem}>
+                  <MapPin size={15} color="#C41E3A" style={{ flexShrink: 0, marginTop: 2 }} />
+                  <div style={styles.contactText}>
                     <div>9900 W. 109th St. Suite 250</div>
                     <div>Overland Park, KS 66210</div>
                   </div>
-                </li>
-                <li style={styles.contactItem}>
-                  <Phone size={16} style={styles.contactIcon} />
-                  <span>(913) 312-2300</span>
-                </li>
-                <li style={styles.contactItem}>
-                  <Mail size={16} style={styles.contactIcon} />
+                </div>
+                <div style={styles.contactItem}>
+                  <Phone size={15} color="#C41E3A" style={{ flexShrink: 0 }} />
+                  <a href="tel:9133122300" style={styles.footerLink}>913-312-2300</a>
+                </div>
+                <div style={styles.contactItem}>
+                  <Mail size={15} color="#C41E3A" style={{ flexShrink: 0 }} />
                   <a href="mailto:info@synergystaffingkc.com" style={styles.footerLink}>
                     info@synergystaffingkc.com
                   </a>
-                </li>
-              </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
       <div style={styles.footerBottom}>
-        <div style={styles.container}>
-          <p style={styles.copyright}>
-            © {new Date().getFullYear()} Synergy Staffing & Search Group. All Rights Reserved.
-          </p>
-        </div>
+        <p style={styles.copyright}>
+          © {new Date().getFullYear()} Synergy Staffing Services &amp; Search Group. All Rights Reserved.
+        </p>
       </div>
     </footer>
   );
@@ -94,43 +110,38 @@ const Footer: React.FC = () => {
 const styles: { [key: string]: React.CSSProperties } = {
   footer: {
     background: '#0f1f3d',
-    color: 'rgba(255,255,255,0.85)',
+    color: 'rgba(255,255,255,0.82)',
   },
   footerMain: {
-    padding: '60px 20px 40px',
+    padding: '56px 20px 40px',
   },
   container: {
     maxWidth: 1200,
     margin: '0 auto',
   },
   grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-    gap: 40,
+    /* handled by CSS class footer-grid */
   },
-  col: {},
-  logoContainer: {
-    marginBottom: 12,
+  logoLink: {
+    textDecoration: 'none',
+    display: 'inline-block',
+    marginBottom: 14,
   },
-  logoTop: {
-    color: 'white',
-    fontSize: '1.2rem',
-    fontFamily: 'Playfair Display, serif',
-    fontWeight: '700',
-    letterSpacing: '0.05em',
-  },
-  logoBottom: {
-    color: '#C41E3A',
-    fontSize: '0.75rem',
-    fontFamily: 'Inter, sans-serif',
-    fontWeight: '600',
-    letterSpacing: '0.15em',
+  logoImg: {
+    height: 60,
+    width: 'auto',
+    objectFit: 'contain',
+    background: 'white',
+    borderRadius: 5,
+    padding: '5px 12px',
+    display: 'block',
   },
   tagline: {
-    fontSize: '0.85rem',
-    color: 'rgba(255,255,255,0.7)',
-    marginBottom: 15,
-    lineHeight: 1.5,
+    fontSize: '0.84rem',
+    color: 'rgba(255,255,255,0.62)',
+    marginBottom: 16,
+    lineHeight: 1.6,
+    maxWidth: 260,
   },
   socialLinks: {
     display: 'flex',
@@ -140,38 +151,43 @@ const styles: { [key: string]: React.CSSProperties } = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    width: 35,
-    height: 35,
-    background: 'rgba(255,255,255,0.1)',
+    width: 34,
+    height: 34,
+    background: '#0077b5',
     borderRadius: '50%',
     color: 'white',
     textDecoration: 'none',
-    transition: 'background 0.2s',
+  },
+  liIcon: {
+    fontWeight: '900',
+    fontSize: '0.95rem',
+    fontFamily: 'Inter, sans-serif',
+    letterSpacing: '-0.02em',
   },
   colTitle: {
     color: 'white',
-    fontSize: '1rem',
-    fontWeight: '600',
-    marginBottom: 15,
+    fontSize: '0.95rem',
+    fontWeight: '700',
+    marginBottom: 16,
     paddingBottom: 8,
     borderBottom: '2px solid #C41E3A',
     display: 'inline-block',
     fontFamily: 'Inter, sans-serif',
+    letterSpacing: '0.02em',
   },
   linkList: {
     listStyle: 'none',
     display: 'flex',
     flexDirection: 'column',
-    gap: 8,
+    gap: 9,
   },
   footerLink: {
-    color: 'rgba(255,255,255,0.75)',
+    color: 'rgba(255,255,255,0.7)',
     textDecoration: 'none',
-    fontSize: '0.9rem',
-    transition: 'color 0.2s',
+    fontSize: '0.88rem',
+    lineHeight: 1.4,
   },
   contactList: {
-    listStyle: 'none',
     display: 'flex',
     flexDirection: 'column',
     gap: 12,
@@ -180,21 +196,21 @@ const styles: { [key: string]: React.CSSProperties } = {
     display: 'flex',
     alignItems: 'flex-start',
     gap: 10,
-    fontSize: '0.9rem',
   },
-  contactIcon: {
-    color: '#C41E3A',
-    marginTop: 2,
-    flexShrink: 0,
+  contactText: {
+    fontSize: '0.88rem',
+    color: 'rgba(255,255,255,0.7)',
+    lineHeight: 1.5,
   },
   footerBottom: {
-    background: '#0a1628',
-    padding: '15px 20px',
+    background: '#091628',
+    padding: '14px 20px',
     textAlign: 'center',
+    borderTop: '1px solid rgba(255,255,255,0.06)',
   },
   copyright: {
-    fontSize: '0.85rem',
-    color: 'rgba(255,255,255,0.5)',
+    fontSize: '0.82rem',
+    color: 'rgba(255,255,255,0.4)',
     margin: 0,
   },
 };
